@@ -158,3 +158,4 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
 @keyframes hup{to{transform:translateY(-90px);opacity:0}}
 .acts button.off{border-style:dashed;opacity:.55}
 .status{cursor:pointer}.status.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#6ee7a0;margin-right:7px}
+.tmfail{background:#241a52;border-radius:20px;padding:22px;font-size:14px;line-height:1.5;border:2px dashed #fff}
