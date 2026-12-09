@@ -34,5 +34,18 @@ document.addEventListener('submit', async e => {
   }
 });
 
-/* Keluar (dari Menu) */
-async function lockApp() { try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
+/* Keluar dari akun */
+async function lockApp() {
+  try {
+    const { error } = await sb.auth.signOut();
+
+    if (error) throw error;
+
+    $('#sheet').classList.remove('show');
+    showLogin();
+
+  } catch (e) {
+    console.error(e);
+    alert('Gagal keluar. Silakan coba lagi.');
+  }
+}
