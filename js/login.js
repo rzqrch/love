@@ -4,7 +4,7 @@
    dan Supabase membatasi percobaan login yang berulang. */
 function showLogin() {
   const L = $('#login');
-  L.innerHTML = `<form class="lg" data-form="login"><div class="lk">💗</div><h1>Kita</h1><p>Masukkan password untuk masuk</p>
+  L.innerHTML = `<form class="lg" data-form="login"><div class="lk">💗</div><h1>The story of Ciro and Nciss</h1><p>Masukkan password</p>
   <input type="password" name="pw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password" required>
   <div class="err"></div><button class="btn full">Masuk</button></form>`;
   L.classList.add('show');
