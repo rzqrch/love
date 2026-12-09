@@ -144,3 +144,17 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
   #sheet>div{border-radius:26px;max-width:460px}
   #letters{left:50%;right:auto;width:560px;transform:translateX(-50%);border-left:3px solid #fff;border-right:3px solid #fff}
 }
+
+/* ---- Taman 3D ---- */
+#stage{position:relative}
+#cv{touch-action:none}
+#ov{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:20px}
+.lbl,.bub{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap}
+.lbl{font-weight:900;font-size:14px;text-align:center;text-shadow:0 1px 4px #000;color:#fff}
+.lbl i{display:block;font-style:normal;color:#ffe066;letter-spacing:3px;font-size:13px}
+.bub{background:#fff;color:#16121a;border-radius:16px;padding:7px 12px;font-size:14px;font-weight:700;max-width:190px;white-space:normal;text-align:center;opacity:0;transition:opacity .2s}
+.bub.show{opacity:1}
+.heart{position:absolute;font-size:24px;animation:hup 1.5s ease-out forwards}
+@keyframes hup{to{transform:translateY(-90px);opacity:0}}
+.acts button.off{border-style:dashed;opacity:.55}
+.status{cursor:pointer}.status.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#6ee7a0;margin-right:7px}
