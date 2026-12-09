@@ -24,7 +24,7 @@ const purl = r => sb.storage.from(BUCKET).getPublicUrl(r.path).data.publicUrl;
 
 async function pull() {
   const r = await Promise.all([
-    sb.from('memories').select('*'), sb.from('photos').select('*').order('created_at'),
+    sb.from('memories').select('*').order('date',{ascending: false}), sb.from('photos').select('*').order('created_at'),
     sb.from('events').select('*'), sb.from('money').select('*'),
     sb.from('chat').select('*').order('ts'), sb.from('settings').select('*').maybeSingle()
   ]);
