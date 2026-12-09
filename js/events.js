@@ -27,6 +27,7 @@ document.addEventListener('click', async e => {
   if (a === 'letters') openLetters();
   if (a === 'closeLetters') $('#letters').classList.remove('show');
   if (['lambai', 'peluk', 'lompat', 'duduk'].includes(a)) act(a);
+  if (a === 'mode2d') gardenMode();
 });
 
 document.addEventListener('change', async e => {
