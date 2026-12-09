@@ -11,4 +11,4 @@ function render() {
   updateMini();
   if (view === 'taman') startGarden();
 }
-function go(v, a = null) { view = v; arg = a; window.scrollTo(0, 0); render(); }
+function go(v, a = null) { if (view === 'taman' && v !== 'taman') stopGarden(); view = v; arg = a; window.scrollTo(0, 0); render(); }
