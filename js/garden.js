@@ -13,7 +13,7 @@ const put = (geo, m, x, y, z, p) => { const o = new THREE.Mesh(geo, m); o.positi
 /* ---------- Hewan ---------- */
 function makePet(key) {
   const dog = key === 'amoy', g = new THREE.Group(), b = new THREE.Group(); g.add(b);
-  const fur = mat(dog ? 0x8b5a2b : 0x9ea3a8), dk = mat(dog ? 0x4f2f14 : 0x6c7075), lt = mat(dog ? 0xd9b88f : 0xdfe2e5), bk = mat(0x1b1228);
+  const fur = mat(dog ? 0x8b5a2b : 0xa9a49e), dk = mat(dog ? 0x4f2f14 : 0x77726d), lt = mat(dog ? 0xd9b88f : 0xe2dfdb), bk = mat(0x1b1228);
   const body = put(new THREE.SphereGeometry(.5, 10, 8), fur, 0, .55, 0, b); body.scale.set(1, .9, 1.05);
   put(new THREE.SphereGeometry(.42, 10, 8), fur, 0, 1.25, .1, b);
   [-1, 1].forEach(s => {
@@ -33,16 +33,23 @@ function makePet(key) {
 
 /* ---------- Pulau (dibuat sekali) ---------- */
 let fb, fp, fg;
+function fail(msg) { const h = $('#stage'); if (h) h.innerHTML = '<div class="tmfail">' + msg + '</div>'; }
+/* Dibuat sekali. T.built baru true kalau SEMUA berhasil, supaya error asli tidak tertutup percobaan berikutnya. */
 function build() {
-  if (T.built) return; T.built = true;
+  if (T.built) return true;
+  if (typeof THREE === 'undefined') { fail('Three.js belum termuat. Pastikan baris &lt;script&gt; Three.js ada di index.html (di atas config.js), lalu muat ulang tanpa cache.'); return false; }
+  try { build0(); } catch (e) { console.error(e); cv = null; pets = null; fail('Taman 3D tidak bisa dibuka di browser ini (' + String(e.message || e).replace(/</g, '') + '). Pastikan akselerasi hardware (WebGL) aktif.'); return false; }
+  T.built = true; return true;
+}
+function build0() {
   cv = document.createElement('canvas'); cv.id = 'cv';
   R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1446); scene.fog = new THREE.Fog(0x1a1446, 16, 34);
   cam3 = new THREE.PerspectiveCamera(45, 1, .1, 100);
   cam2 = new THREE.OrthographicCamera(-8, 8, 8, -8, .1, 100); cam2.position.set(0, 20, .01); cam2.lookAt(0, 0, 0);
   cam = cam3;
-  scene.add(new THREE.AmbientLight(0x7a78d8, .85));
-  const dl = new THREE.DirectionalLight(0xb4b8ff, .7); dl.position.set(5, 10, 6); scene.add(dl);
+  scene.add(new THREE.AmbientLight(0xa4a4c8, .85));
+  const dl = new THREE.DirectionalLight(0xdcdcf0, .7); dl.position.set(5, 10, 6); scene.add(dl);
   put(new THREE.CylinderGeometry(6, 5.6, 1.2, 12), [mat(0x14402f), mat(0x226b50), mat(0x14402f)], 0, -.6, 0);
   [[-5, -1.5, 1], [-4, -3.8, .8], [4.8, -2.5, 1.1], [3.2, -4.5, .9], [-4.6, 2.6, .85], [4.4, 2.4, .8]].forEach(([x, z, s]) => {
     put(new THREE.CylinderGeometry(.15 * s, .22 * s, 1.2 * s, 6), mat(0x5a3a24), x, .6 * s, z);
@@ -111,7 +118,7 @@ function step(p, dt, t) {
 
 /* ---------- Label & gelembung (HTML di atas kanvas) ---------- */
 function mk(cls) { const d = document.createElement('div'); d.className = cls; ov.appendChild(d); return d; }
-function label(p) { p.lb.innerHTML = (p.awake ? '' : '<i>z z z</i>') + p.key; }
+function label(p) { p.lb.innerHTML = (p.awake ? '' : '<i>z z z</i>') + p.key + (p === me ? ' (kamu)' : ''); }
 function setAwake(v) {
   pa.awake = v; me.awake = true; label(pa); label(me);
   const s = $('#tmst'); if (s) { s.textContent = pa.key + (v ? ' sedang di taman' : ' sedang tidur'); s.classList.toggle('on', v); }
@@ -203,9 +210,10 @@ window.stopGarden = () => {
   if (T.ch) { try { sb.removeChannel(T.ch); } catch (e) {} T.ch = null; }
 };
 window.startGarden = () => {
-  stopGarden(); build();
-  const host = $('#stage'); if (!host) return;
-  ov = $('#ov'); host.insertBefore(cv, host.firstChild);
+  stopGarden();
+  if (!$('#stage') || !build()) return;
+  const host = $('#stage');
+  ov = $('#ov'); ov.innerHTML = ''; host.insertBefore(cv, host.firstChild);
   me = pets[S.me]; pa = pets[other()];
   KEYS.forEach(k => { pets[k].lb = mk('lbl'); pets[k].bu = mk('bub'); label(pets[k]); });
   T.demo = false; setAwake(false); fit();
