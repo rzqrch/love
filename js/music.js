@@ -8,6 +8,42 @@ const M = {
   list: [], cur: null, audio: new Audio(), url: '', db: null,
   hist: [], played: new Set(), seeking: false
 };
+/* ---------- Backsound otomatis ---------- */
+/* Upload file instrumental ke folder music/backsound.mp3 di root website. */
+const MB = {
+  audio: new Audio('/music/backsound.mp3'),
+  enabled: true
+};
+MB.audio.loop = true;
+MB.audio.volume = 0.35;
+
+function musicPauseBackground() {
+  MB.audio.pause();
+}
+
+function musicStartBackground() {
+  if (!MB.enabled || (M.cur && !M.audio.paused)) return;
+  if (!MB.audio.src) MB.audio.src = '/music/backsound.mp3';
+  MB.audio.play().catch(() => {
+    /* Browser menunggu interaksi pengguna; klik berikutnya akan mencoba lagi. */
+  });
+}
+
+/* Mulai backsound setelah interaksi pertama, kecuali klik untuk memutar lagu utama. */
+function musicBackgroundGesture(e) {
+  const target = e.target && e.target.closest
+    ? e.target.closest('[data-act="mPlay"], [data-act="mToggle"], [data-act="mNext"], [data-act="mPrev"]')
+    : null;
+  if (target) return;
+  musicStartBackground();
+  if (!MB.audio.paused) {
+    document.removeEventListener('pointerdown', musicBackgroundGesture);
+    document.removeEventListener('keydown', musicBackgroundGesture);
+  }
+}
+document.addEventListener('pointerdown', musicBackgroundGesture);
+document.addEventListener('keydown', musicBackgroundGesture);
+
 const DBN = 'kita-music', ST = 'tracks';
 const MUSIC_BUCKET = 'kita-music';
 const mo = () => S.mopt || (S.mopt = { shuf: false, rep: 'all' });
@@ -236,6 +272,7 @@ function mPlay(id, back) {
     M.url = '';
   }
   M.cur = id;
+  musicPauseBackground();
   if (t.blob) {
     M.url = URL.createObjectURL(t.blob);
     M.audio.src = M.url;
@@ -252,6 +289,7 @@ function mPlay(id, back) {
     if (e.name === 'AbortError') return;
     M.cur = null;
     musicChanged();
+    musicStartBackground();
     if (e.name === 'NotSupportedError') alert('Format lagu ini tidak bisa diputar di perangkat ini.');
     else alert('Lagu gagal diputar. Periksa koneksi internet atau file musik di Supabase.');
   });
@@ -274,6 +312,7 @@ function mStop() {
   M.hist = [];
   M.played = new Set();
   musicChanged();
+  musicStartBackground();
 }
 
 function mToggle() {
@@ -281,8 +320,13 @@ function mToggle() {
     const L = M.list;
     const n = mo().shuf ? L[Math.floor(Math.random() * L.length)] : L[0];
     if (n) mPlay(n.id);
-  } else if (M.audio.paused) M.audio.play().catch(() => {});
-  else M.audio.pause();
+  } else if (M.audio.paused) {
+    musicPauseBackground();
+    M.audio.play().catch(() => musicStartBackground());
+  } else {
+    M.audio.pause();
+    musicStartBackground();
+  }
 }
 
 function mPick(auto) {
@@ -339,8 +383,16 @@ M.audio.addEventListener('ended', () => {
     M.audio.play().catch(() => {});
   } else mAdvance(true);
 });
-M.audio.addEventListener('play', () => musicChanged());
-M.audio.addEventListener('pause', () => musicChanged());
+M.audio.addEventListener('play', () => {
+  musicPauseBackground();
+  musicChanged();
+});
+M.audio.addEventListener('pause', () => {
+  musicChanged();
+  window.setTimeout(() => {
+    if (M.cur && M.audio.paused) musicStartBackground();
+  }, 0);
+});
 
 /* ---------- Progress bar ---------- */
 const mt = s => isFinite(s) && s > 0
