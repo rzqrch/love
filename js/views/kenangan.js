@@ -8,7 +8,7 @@ const kList = () => {
   const g = {}; ms.forEach(m => (g[m.date.slice(0, 7)] = g[m.date.slice(0, 7)] || []).push(m));
   return `<div class="top"><h1>Kenangan</h1><button class="btn" data-go="kNew">+ Tambah</button></div>
   <div class="chips"><span class="chip b">${ms.length} kenangan</span><span class="chip g">${ph} foto</span><span class="chip p">${st} cerita</span></div>` +
-    (ms.length ? Object.keys(g).map(k => { const [y, mo] = k.split('-'); return `<h3>${BLN[mo - 1]} ${y}</h3><div class="strips">${g[k].map(strip).join('')}</div>`; }).join('')
+    (ms.length ? Object.keys(g).sort((a, b) => b.localeCompare(a)).map(k => { const [y, mo] = k.split('-'); return `<h3>${BLN[mo - 1]} ${y}</h3><div class="strips">${g[k].map(strip).join('')}</div>`; }).join('')
       : '<div class="empty">Belum ada kenangan. Tekan + Tambah.</div>');
 };
 
