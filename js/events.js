@@ -35,7 +35,17 @@ document.addEventListener('change', async e => {
   if (b === 'photos' && m) { const files = [...t.files]; await run(() => addPhotos(m, files)); render(); }
   if (b === 'music') { await musicAdd([...t.files]); t.value = ''; }
   if (b === 'story' && m) await run(() => setStory(m, S.me, t.value));
-  if (t.dataset.set === 'me') { S.me = t.value; save(); openMenu(); if (view === 'taman') startGarden(); }
+  if (t.dataset.set === 'me') {
+  S.me = t.value;
+  save();
+  openMenu();
+
+  if (view === 'taman') {
+    startGarden();
+  } else {
+    render();
+  }
+}
   if (t.dataset.set === 'since') await run(() => setSince(t.value));
 });
 
