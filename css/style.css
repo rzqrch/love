@@ -161,3 +161,28 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
 .acts button.off{border-style:dashed;opacity:.55}
 .status{cursor:pointer}.status.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#6ee7a0;margin-right:7px}
 .tmfail{background:#241a52;border-radius:20px;padding:22px;font-size:14px;line-height:1.5;border:2px dashed #fff}
+
+/* Login keypad (latar #login tetap sama seperti sebelumnya) */
+#login{align-items:flex-start;overflow:auto}
+.lg,.pin{margin:auto}
+.pin{width:100%;max-width:340px;text-align:center;padding:10px 0}
+.pt{margin:0 0 14px;font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:1px;color:#b0124a;text-shadow:2px 2px 0 var(--soft)}
+.pbs{display:flex;justify-content:center;gap:8px}
+.pb{width:clamp(48px,14vw,58px);aspect-ratio:1;display:grid;place-items:center;background:#fff;border:3px solid #b0124a;border-radius:14px;color:#ff8fb1;font-size:26px;font-weight:900;box-shadow:0 3px 0 #b0124a}
+.pb.on{color:#b0124a}
+.pbs.shake{animation:shk .35s}
+.ph{margin:14px 6px 16px;font-size:14px;font-weight:700;color:#b0124a;line-height:1.35}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,290px);margin:0 auto;padding:16px;background:#fff;border:4px solid var(--ink);border-radius:30px;box-shadow:0 5px 0 var(--ink)}
+.pk{aspect-ratio:1;border:0;border-radius:16px;background:#e8567f;color:#fff;font:inherit;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #a3274b;touch-action:manipulation}
+.pk:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.pk.del{font-size:15px}
+.pk.off{opacity:.35;cursor:default}
+.pmod{position:fixed;inset:0;z-index:31;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(176,18,74,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pmod.show{display:flex}
+.pcard{width:100%;max-width:300px;background:#fff;border:4px solid #b0124a;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 5px 0 #b0124a;animation:pop .22s}
+.pcard h2{margin:0;color:#b0124a;font-size:24px}
+.pe{font-size:64px;line-height:1.2;margin:6px 0}
+.pcard p{margin:0 0 14px;font-weight:700}
+.pcard p:empty{display:none}
+.pgo{border:0;border-radius:999px;background:#e8567f;color:#fff;font:inherit;font-weight:900;padding:11px 28px;cursor:pointer;box-shadow:0 3px 0 #a3274b}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
