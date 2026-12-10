@@ -217,5 +217,30 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
 .pe{font-size:64px;line-height:1.2;margin:6px 0}
 .pcard p{margin:0 0 14px;font-weight:700}
 .pcard p:empty{display:none}
+
+@media (max-width: 480px) {
+    #sheet .menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 6px;
+    }
+
+    #sheet .menu button {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+    }
+
+    #sheet input[type="date"],
+    #sheet select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    #sheet .top {
+        gap: 10px;
+    }
+}
+
 .pgo{border:0;border-radius:999px;background:#e8567f;color:#fff;font:inherit;font-weight:900;padding:11px 28px;cursor:pointer;box-shadow:0 3px 0 #a3274b}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
