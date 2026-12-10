@@ -385,3 +385,31 @@ body.dark {
 #login {
     z-index: 30;
 }
+
+/* ===== FONT TAMAN MENJADI HITAM ===== */
+
+body.dark {
+    color: #16121a !important;
+}
+
+body.dark #app {
+    color: #16121a !important;
+}
+
+body.dark #app h1,
+body.dark #app h2,
+body.dark #app h3,
+body.dark #app h4,
+body.dark #app p,
+body.dark #app label,
+body.dark #app span,
+body.dark #app b,
+body.dark #app small {
+    color: #16121a;
+}
+
+/* Tombol dan teks taman */
+body.dark #app button {
+    color: #16121a;
+}
+
