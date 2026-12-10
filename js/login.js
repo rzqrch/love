@@ -6,7 +6,7 @@
    Panjang kode (4-8 angka) dan petunjuknya bisa diubah di js/config.js dengan menambah baris
    codeLen: 4 dan hint: '...' di dalam KITA. Kalau tidak ada, dipakai nilai bawaan di bawah. */
 const CODE_LEN = Math.max(4, Math.min(8, +KITA.codeLen || 4));
-const CODE_HINT = KITA.hint || 'Petunjuk: Hari saat kamu akhirnya bilang “IYA” padaku.';
+const CODE_HINT = KITA.hint || 'Petunjuk: apa hayooo.';
 let code = '', locked = false;
 
 function showLogin() {
