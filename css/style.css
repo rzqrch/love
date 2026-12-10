@@ -35,6 +35,8 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
 .grid div{position:relative}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:#2563eb;font-weight:900;cursor:pointer}
 .add{display:inline-block;border:2.5px dashed var(--ink);border-radius:16px;padding:10px 16px;margin:14px 0;cursor:pointer;font-weight:900}
+.logout{display:block;width:100%;margin-top:18px;padding:13px;border:2px solid rgba(220,38,38,.55);border-radius:999px;background:rgba(239,68,68,.16);color:#b91c1c;font:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.logout:active{background:rgba(239,68,68,.32)}
 .link{background:none;border:0;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;margin-top:8px;color:inherit}
 .empty{border:3px dashed var(--ink);border-radius:18px;padding:18px;margin:14px 0;opacity:.8}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
