@@ -21,6 +21,12 @@ async function run(fn) {
 
 /* ---------- Ambil semua data ---------- */
 const purl = r => sb.storage.from(BUCKET).getPublicUrl(r.path).data.publicUrl;
+/* Video dikenali dari akhiran nama file di penyimpanan (tidak perlu kolom baru di tabel photos). */
+const VID_RE = /\.(mp4|mov|m4v|webm)$/i;
+const isVid = r => !!r && VID_RE.test(r.path || '');
+const VEXT = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'video/x-m4v': 'm4v' };
+/* Paket Supabase gratis membatasi satu file maks 50 MB. Kalau nanti upgrade, ubah dengan maxVideoMB di config.js. */
+const MAX_VIDEO = (+KITA.maxVideoMB || 50) * 1024 * 1024;
 
 async function pull() {
   const r = await Promise.all([
@@ -52,9 +58,18 @@ async function delMemory(id) {
   S.memories = S.memories.filter(x => x.id !== id);
 }
 async function addPhotos(m, files) {
+  const isV = f => (f.type || '').startsWith('video/') || VID_RE.test(f.name || '');
+  /* cek ukuran semua video DULU, supaya tidak ada yang terunggah setengah-setengah */
+  const big = files.filter(f => isV(f) && f.size > MAX_VIDEO);
+  if (big.length) throw new Error('Video terlalu besar (maks ' + Math.round(MAX_VIDEO / 1048576) + ' MB): ' + big.map(f => (f.name || 'video') + ' ' + Math.round(f.size / 1048576) + ' MB').join(', ') + '.\nCoba potong atau kompres dulu videonya.');
   for (const f of files) {
-    const blob = await shrinkBlob(f), id = Date.now() + Math.random().toString(36).slice(2, 7), path = m.id + '/' + id + '.jpg';
-    must(await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: true }));
+    let blob, ext, ctype;
+    if (isV(f)) {
+      ext = VEXT[f.type] || ((f.name || '').match(VID_RE) || [])[1]?.toLowerCase() || 'mp4';
+      blob = f; ctype = f.type || (ext === 'mov' ? 'video/quicktime' : 'video/' + ext);
+    } else { blob = await shrinkBlob(f); ext = 'jpg'; ctype = 'image/jpeg'; }
+    const id = Date.now() + Math.random().toString(36).slice(2, 7), path = m.id + '/' + id + '.' + ext;
+    must(await sb.storage.from(BUCKET).upload(path, blob, { contentType: ctype, cacheControl: '31536000', upsert: true }));
     const row = { id, memory_id: m.id, path };
     const ins = await sb.from('photos').insert(row);
     if (ins.error) { await sb.storage.from(BUCKET).remove([path]); throw ins.error; }
@@ -114,7 +129,8 @@ async function syncNow() {
     if (last) say(last.text, last.from);
   } else {
     const ae = document.activeElement, typing = ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName);
-    if (SAFE.includes(view) || (view === 'kDet' && !typing)) render();
+    const playing = [...document.querySelectorAll('video')].some(v => !v.paused);
+    if (SAFE.includes(view) || (view === 'kDet' && !typing && !playing)) render();
   }
 }
 
