@@ -34,18 +34,22 @@ document.addEventListener('submit', async e => {
   }
 });
 
-/* Keluar dari akun */
+/* Keluar dari akun: hentikan taman & musik, hapus sesi di perangkat ini saja, lalu tampilkan layar password.
+   scope 'local' penting: akun dipakai berdua, jadi keluar di satu HP tidak boleh ikut mengeluarkan HP pasangan. */
+let leaving = false;
 async function lockApp() {
+  if (leaving) return;
+  leaving = true;
   try {
-    const { error } = await sb.auth.signOut();
-
-    if (error) throw error;
-
+    if (view === 'taman') stopGarden();
+    try { M.audio.pause(); MB.audio.pause(); } catch (e) {}
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { console.error(e); }
     $('#sheet').classList.remove('show');
+    $('#letters').classList.remove('show');
+    view = 'home'; arg = null;
+    $('#app').innerHTML = ''; $('#nav').innerHTML = ''; $('#mini').classList.remove('show');
     showLogin();
-
-  } catch (e) {
-    console.error(e);
-    alert('Gagal keluar. Silakan coba lagi.');
+  } finally {
+    leaving = false;
   }
 }
