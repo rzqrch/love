@@ -316,19 +316,72 @@ body::after {
     z-index: 1;
 }
 
-@keyframes daisyFall {
+/* ===== BABY BLUE DAISY THEME ===== */
+
+body,
+body.dark {
+    background-color: #c5e7ff !important;
+    background-image:
+        radial-gradient(#ffffff80 1px, transparent 1px) !important;
+    background-size: 22px 22px !important;
+}
+
+/* Lapisan bunga */
+#daisy-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Bunga Daisy */
+.daisy {
+    position: absolute;
+    top: -60px;
+    width: 34px;
+    height: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white'%3E%3Cellipse cx='50' cy='19' rx='12' ry='22'/%3E%3Cellipse cx='50' cy='81' rx='12' ry='22'/%3E%3Cellipse cx='19' cy='50' rx='22' ry='12'/%3E%3Cellipse cx='81' cy='50' rx='22' ry='12'/%3E%3Cellipse cx='28' cy='28' rx='12' ry='22' transform='rotate(-45 28 28)'/%3E%3Cellipse cx='72' cy='28' rx='12' ry='22' transform='rotate(45 72 28)'/%3E%3Cellipse cx='28' cy='72' rx='12' ry='22' transform='rotate(45 28 72)'/%3E%3Cellipse cx='72' cy='72' rx='12' ry='22' transform='rotate(-45 72 72)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='13' fill='%23ffcf45'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: .9;
+    animation: daisy-fall linear infinite;
+}
+
+@keyframes daisy-fall {
     0% {
-        transform: translateY(-10%) translateX(0);
+        transform: translate3d(0,-10vh,0) rotate(0deg);
     }
     50% {
-        transform: translateY(40%) translateX(20px);
+        transform: translate3d(35px,50vh,0) rotate(180deg);
     }
     100% {
-        transform: translateY(90%) translateX(-15px);
+        transform: translate3d(-20px,110vh,0) rotate(360deg);
     }
 }
 
+/* Konten tetap di atas bunga */
+#app {
+    position: relative;
+    z-index: 1;
+}
 
+#nav {
+    z-index: 5;
+}
 
-.pgo{border:0;border-radius:999px;background:#e8567f;color:#fff;font:inherit;font-weight:900;padding:11px 28px;cursor:pointer;box-shadow:0 3px 0 #a3274b}
-@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#mini {
+    z-index: 6;
+}
+
+#sheet {
+    z-index: 9;
+}
+
+#letters {
+    z-index: 10;
+}
+
+#login {
+    z-index: 30;
+}
