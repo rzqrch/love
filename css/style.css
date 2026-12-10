@@ -242,5 +242,36 @@ label.f{display:block;margin:14px 0 6px;font-weight:900}
     }
 }
 
+
+/* FIX KHUSUS INPUT TANGGAL DI IPHONE */
+#sheetbox input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 58px;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 16px;
+}
+
+/* Pastikan semua elemen tidak melewati modal */
+#sheetbox,
+#sheetbox * {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#sheetbox input,
+#sheetbox select,
+#sheetbox button {
+    max-width: 100%;
+}
+
+
 .pgo{border:0;border-radius:999px;background:#e8567f;color:#fff;font:inherit;font-weight:900;padding:11px 28px;cursor:pointer;box-shadow:0 3px 0 #a3274b}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
