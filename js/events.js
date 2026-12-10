@@ -20,10 +20,7 @@ document.addEventListener('click', async e => {
   if (a === 'mDel' && confirm('Hapus lagu ini?')) await musicDel(t.dataset.id);
   if (a === 'menu') openMenu();
   if (a === 'closeMenu') $('#sheet').classList.remove('show');
-  if (a === 'reset' && confirm('Hapus SEMUA data kalian berdua di cloud (kenangan, foto, agenda, uang, pesan)? Tidak bisa dibatalkan.') && confirm('Yakin? Data di HP pasanganmu juga ikut hilang.')) {
-    if (await run(wipeAll)) { await musicClear(); localStorage.removeItem(KEY); await lockApp(); }
-  }
-  if (a === 'lock') lockApp();
+  if (a === 'logout') lockApp();
   if (a === 'letters') openLetters();
   if (a === 'closeLetters') $('#letters').classList.remove('show');
   if (['lambai', 'peluk', 'lompat', 'duduk'].includes(a)) act(a);
@@ -69,7 +66,7 @@ function openMenu() {
   <div class="menu"><button data-go="home"><span>🏠</span>Beranda</button><button data-go="kenangan"><span>📖</span>Kenangan</button><button data-go="kalender"><span>📅</span>Kalender</button><button data-go="taman"><span>🌳</span>Taman</button><button data-go="uang"><span>👛</span>Keuangan</button><button data-go="musik"><span>🎵</span>Musik</button></div>
   <label class="f">Saya sebagai</label><select data-set="me"><option value="mochi" ${S.me === 'mochi' ? 'selected' : ''}>🐱 nciss</option><option value="amoy" ${S.me === 'amoy' ? 'selected' : ''}>🐶 ciro</option></select>
   <label class="f">Tanggal jadian</label><input type="date" data-set="since" value="${S.since || ''}">
-  <button class="link" data-act="lock">Kunci / keluar</button><br><button class="link" data-act="reset">Hapus semua data</button>`;
+  <button class="logout" data-act="logout">Keluar</button>`;
   $('#sheet').classList.add('show');
 }
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') e.target.classList.remove('show'); });
